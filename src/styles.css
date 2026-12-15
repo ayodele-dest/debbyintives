@@ -85,8 +85,6 @@ input:focus, textarea:focus { border-color:var(--cobalt); box-shadow:0 0 0 3px r
 .rsvp-section input[type='radio'] { width:18px; min-height:auto; accent-color:var(--blue); }
 .rsvp-section textarea { margin-bottom:1rem; }
 .rsvp-section button[type='submit'] { background:var(--surface); color:var(--cobalt); }
-.rsvp-section button[type='submit']:disabled { cursor:wait; opacity:.72; }
-.submit-error { min-height:1.5em; margin:.8rem 0 0; color:#ffe1dc; font-size:.9rem; }
 .rsvp-section small { display:block; margin-top:1rem; color:#cad9e4; }
 .flourish { position:absolute; top:3rem; right:8%; color:rgba(255,255,255,.12); font:18rem serif; transform:rotate(-15deg); }
 footer { display:flex; justify-content:space-between; gap:1rem; padding:2rem clamp(1.25rem,4vw,4rem); background:#162532; color:#b9c5ce; font-size:.72rem; letter-spacing:.06em; }

@@ -11,38 +11,27 @@ interface InvitationProps {
 export function Invitation({ guest, onClose }: InvitationProps) {
   const root = useRef<HTMLElement>(null);
   const [response, setResponse] = useState<'yes' | 'later' | null>(null);
-  const [isSending, setIsSending] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   useInvitationMotion(root, true);
 
-  async function submitRsvp(event: FormEvent<HTMLFormElement>) {
+  function submitRsvp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const answer = data.get('answer') as 'yes' | 'later';
     if (!answer) return;
+    const note = String(data.get('message') ?? '').trim();
+    const answerText = answer === 'yes' ? "Yes, I'd love to be your Asoebi lady!" : 'I need a little more time to decide.';
+    const subject = `Asoebi RSVP from ${guest.name}`;
+    const body = [
+      `Guest: ${guest.name}`,
+      `Invitation code: ${guest.code}`,
+      `Response: ${answerText}`,
+      '',
+      `Message: ${note || 'No additional message.'}`,
+    ].join('\n');
 
-    setIsSending(true);
-    setSubmitError('');
-    data.set('guest_name', guest.name);
-    data.set('invitation_code', guest.code);
-    data.set('_subject', `Asoebi RSVP from ${guest.name}`);
-    data.set('_template', 'table');
-    data.set('_captcha', 'false');
-
-    try {
-      const result = await fetch('https://formsubmit.co/ajax/Seyigeorge001@gmail.com', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      });
-      if (!result.ok) throw new Error('Unable to deliver RSVP');
-      setResponse(answer);
-      localStorage.setItem(`asoebi-rsvp-${guest.code}`, answer);
-    } catch {
-      setSubmitError('Your answer could not be sent just now. Please check your connection and try again.');
-    } finally {
-      setIsSending(false);
-    }
+    localStorage.setItem(`asoebi-rsvp-${guest.code}`, answer);
+    setResponse(answer);
+    window.location.href = `mailto:Seyigeorge001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -113,10 +102,9 @@ export function Invitation({ guest, onClose }: InvitationProps) {
           <fieldset><legend>Choose your response</legend><label><input type="radio" name="answer" value="yes" required /> Yes, I’d love to</label><label><input type="radio" name="answer" value="later" /> I need a little time</label></fieldset>
           <label htmlFor="message">Leave a note for the bride <span>(optional)</span></label>
           <textarea id="message" name="message" rows={4} placeholder="Write something sweet…" />
-          <button type="submit" disabled={isSending}>{isSending ? 'Sending your answer…' : 'Send my answer'}</button>
-          <p className="submit-error" role="alert">{submitError}</p>
-          <small>Your response will be sent privately to the bride.</small>
-        </form> : <div className="response-card" aria-live="polite"><h2>{response === 'yes' ? `I can’t wait to celebrate with you, ${guest.name}.` : `Take all the time you need, ${guest.name}.`}</h2><p>{response === 'yes' ? 'There will be laughter, dancing and the most beautiful memories.' : 'Come back to your invitation whenever you are ready.'}</p></div>}
+          <button type="submit">Open email to send</button>
+          <small>Your email app will open with your response ready. Please press Send there to finish.</small>
+        </form> : <div className="response-card" aria-live="polite"><h2>Your email is ready, {guest.name}.</h2><p>{response === 'yes' ? 'Press Send in your email app, then we can start looking forward to all the laughter, dancing and beautiful memories.' : 'Press Send in your email app to let the bride know you need a little more time.'}</p></div>}
       </section>
       <footer><span>Made with love for the girls who make every chapter brighter.</span><span>Lagos, Nigeria</span></footer>
     </main>
