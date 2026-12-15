@@ -47,6 +47,16 @@ export function Invitation({ guest, onClose }: InvitationProps) {
         <div data-reveal><p>I would love to have you as one of my Asoebi Ladies as I celebrate this beautiful new chapter. Beyond the outfits, pictures and all the lovely aesthetics, what matters most is having the people I love around me.</p><p>I can’t wait to laugh, dance, take beautiful pictures and create memories with you.</p><p className="signature">With love,<br />The Bride-to-be</p></div>
       </section>
 
+      <section className="couple-section section-grid">
+        <figure data-reveal>
+          <img src="/bride/WhatsApp Image 2026-12-15 at 9.04.04 AM.jpeg" alt="The bride-to-be with her partner" />
+        </figure>
+        <div data-reveal>
+          <h2>A new chapter, surrounded by our favourite people.</h2>
+          <p>Having you there would make this celebration even more meaningful. Thank you for being part of the love, laughter and memories that brought us here.</p>
+        </div>
+      </section>
+
       <section className="details-section">
         <div className="section-heading" data-reveal><h2>One day. Two beautiful ceremonies. All the love in Lagos.</h2><p>The venue, address and other important logistics will be shared in due time.</p></div>
         <div className="timeline">

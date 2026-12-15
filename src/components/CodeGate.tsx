@@ -36,8 +36,8 @@ export function CodeGate({ guests, onOpen }: CodeGateProps) {
         </form>
       </div>
       <div className="gate-art" aria-hidden="true">
-        <div className="monogram">D</div>
-        <svg className="botanical" viewBox="0 0 500 700"><path d="M251 663C232 495 261 320 377 91M274 460c-79-18-127-77-137-162 81 20 124 74 137 162Zm45-189c-42-65-33-138 18-201 43 72 32 139-18 201Zm-56 249c65-34 134-25 197 28-70 39-137 28-197-28Z"/><path d="M240 650C191 520 116 437 45 383M164 498c-3-61-40-106-101-132 6 66 42 108 101 132Z"/></svg>
+        <img src="/bride/WhatsApp Image 2026-12-15 at 9.04.03 AM.jpeg" alt="" />
+        <div className="gate-seal">D</div>
       </div>
     </main>
   );

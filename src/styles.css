@@ -28,9 +28,9 @@ input, textarea { width:100%; min-height:52px; border:1px solid #c9c8c2; border-
 textarea { border-radius:18px; resize:vertical; }
 input:focus, textarea:focus { border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(175,205,226,.5); }
 .form-error { min-height:1.5em; margin:.5rem 0; color:#8d332c; font-size:.8rem; }
-.gate-art { position:relative; display:grid; place-items:center; background:var(--blue); min-height:100%; }
-.monogram { position:relative; z-index:1; width:min(44vw,420px); aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(255,255,255,.7); border-radius:50%; font:12rem/1 'Fraunces','Iowan Old Style',serif; color:white; }
-.botanical { position:absolute; inset:6% 0 0 4%; width:92%; height:88%; fill:none; stroke:rgba(37,77,113,.45); stroke-width:2; }
+.gate-art { position:relative; min-height:100%; overflow:hidden; background:var(--blue); }
+.gate-art > img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.gate-seal { position:absolute; right:clamp(1.5rem,4vw,4rem); bottom:clamp(1.5rem,4vw,4rem); width:clamp(5rem,9vw,8rem); aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(255,255,255,.8); border-radius:50%; background:rgba(23,35,46,.18); backdrop-filter:blur(8px); font:clamp(3rem,6vw,5rem)/1 'Fraunces','Iowan Old Style',serif; color:white; }
 .nav { min-height:76px; max-width:1400px; margin:auto; padding:0 clamp(1.25rem,4vw,4rem); display:flex; align-items:center; justify-content:space-between; }
 .wordmark { font-family:'Fraunces','Iowan Old Style',serif; font-size:1.15rem; }
 .text-button { border:0; background:transparent; color:var(--cobalt); min-height:44px; }
@@ -46,6 +46,11 @@ input:focus, textarea:focus { border-color:var(--cobalt); box-shadow:0 0 0 3px r
 .love-note h2 { max-width:9ch; }
 .love-note > div:last-child { max-width:55ch; }
 .signature { margin-top:2rem; font:1.55rem/1.35 'Fraunces','Iowan Old Style',serif; color:var(--cobalt); }
+.couple-section { max-width:1200px; margin:auto; padding:clamp(5rem,10vw,10rem) clamp(1.25rem,4vw,3rem); }
+.couple-section figure { margin:0; }
+.couple-section img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; border-radius:1rem 9rem 1rem 1rem; box-shadow:0 24px 60px rgba(79,75,66,.12); }
+.couple-section h2 { max-width:10ch; }
+.couple-section p { max-width:48ch; color:#58646d; }
 .details-section, .look-section, .package-section { max-width:1200px; margin:auto; padding:clamp(5rem,10vw,10rem) clamp(1.25rem,4vw,3rem); }
 .section-heading { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr); gap:clamp(2rem,6vw,6rem); align-items:end; margin-bottom:4rem; }
 .section-heading h2 { margin-bottom:0; }
@@ -88,7 +93,9 @@ footer { display:flex; justify-content:space-between; gap:1rem; padding:2rem cla
   .gate-shell, .section-grid, .section-heading, .timeline article { grid-template-columns:1fr; }
   .gate-shell { min-height:100dvh; }
   .gate-copy { min-height:68dvh; padding:3.5rem 1.25rem; text-align:center; align-items:center; }
-  .gate-art { min-height:32dvh; }
+  .gate-art { min-height:52dvh; }
+  .gate-art > img { position:absolute; inset:0; }
+  .gate-seal { width:5.5rem; font-size:3.2rem; }
   .gate-copy h1 { font-size:clamp(2.9rem,13vw,4.2rem); line-height:1.04; max-width:10ch; }
   .gate-copy form { width:100%; }
   .monogram { width:180px; font-size:7rem; }
@@ -104,7 +111,11 @@ footer { display:flex; justify-content:space-between; gap:1rem; padding:2rem cla
   .paper-section { text-align:center; gap:1rem; }
   .love-note h2 { margin-left:auto; margin-right:auto; }
   .love-note > div:last-child { margin:auto; }
-  .details-section, .look-section, .package-section, .transition-section { padding-top:4.5rem; padding-bottom:4.5rem; }
+  .details-section, .look-section, .package-section, .transition-section, .couple-section { padding-top:4.5rem; padding-bottom:4.5rem; }
+  .couple-section { text-align:center; gap:2.5rem; }
+  .couple-section h2 { margin-left:auto; margin-right:auto; font-size:clamp(2.5rem,11vw,3.7rem); }
+  .couple-section p { max-width:34ch; margin:auto; }
+  .couple-section img { max-width:420px; margin:auto; border-radius:8rem 8rem 1rem 1rem; }
   .section-heading { gap:.5rem; }
   .section-heading { text-align:center; margin-bottom:2.5rem; }
   .section-heading h2 { margin:0 auto 1rem; font-size:clamp(2.5rem,11vw,3.7rem); }
