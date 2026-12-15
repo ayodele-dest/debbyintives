@@ -11,15 +11,38 @@ interface InvitationProps {
 export function Invitation({ guest, onClose }: InvitationProps) {
   const root = useRef<HTMLElement>(null);
   const [response, setResponse] = useState<'yes' | 'later' | null>(null);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   useInvitationMotion(root, true);
 
-  function submitRsvp(event: FormEvent<HTMLFormElement>) {
+  async function submitRsvp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const answer = data.get('answer') as 'yes' | 'later';
     if (!answer) return;
-    setResponse(answer);
-    localStorage.setItem(`asoebi-rsvp-${guest.code}`, answer);
+
+    setIsSending(true);
+    setSubmitError('');
+    data.set('guest_name', guest.name);
+    data.set('invitation_code', guest.code);
+    data.set('_subject', `Asoebi RSVP from ${guest.name}`);
+    data.set('_template', 'table');
+    data.set('_captcha', 'false');
+
+    try {
+      const result = await fetch('https://formsubmit.co/ajax/Seyigeorge001@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      if (!result.ok) throw new Error('Unable to deliver RSVP');
+      setResponse(answer);
+      localStorage.setItem(`asoebi-rsvp-${guest.code}`, answer);
+    } catch {
+      setSubmitError('Your answer could not be sent just now. Please check your connection and try again.');
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -90,8 +113,9 @@ export function Invitation({ guest, onClose }: InvitationProps) {
           <fieldset><legend>Choose your response</legend><label><input type="radio" name="answer" value="yes" required /> Yes, I’d love to</label><label><input type="radio" name="answer" value="later" /> I need a little time</label></fieldset>
           <label htmlFor="message">Leave a note for the bride <span>(optional)</span></label>
           <textarea id="message" name="message" rows={4} placeholder="Write something sweet…" />
-          <button type="submit">Send my answer</button>
-          <small>Preview mode: your response is saved on this device. Email delivery will be connected later.</small>
+          <button type="submit" disabled={isSending}>{isSending ? 'Sending your answer…' : 'Send my answer'}</button>
+          <p className="submit-error" role="alert">{submitError}</p>
+          <small>Your response will be sent privately to the bride.</small>
         </form> : <div className="response-card" aria-live="polite"><h2>{response === 'yes' ? `I can’t wait to celebrate with you, ${guest.name}.` : `Take all the time you need, ${guest.name}.`}</h2><p>{response === 'yes' ? 'There will be laughter, dancing and the most beautiful memories.' : 'Come back to your invitation whenever you are ready.'}</p></div>}
       </section>
       <footer><span>Made with love for the girls who make every chapter brighter.</span><span>Lagos, Nigeria</span></footer>
