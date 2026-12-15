@@ -37,7 +37,7 @@ export function Invitation({ guest, onClose }: InvitationProps) {
           <a className="button" href="#rsvp" data-reveal>Answer the question</a>
         </div>
         <div className="portrait-card" data-reveal>
-          <div className="portrait-placeholder"><span>{guest.initials}</span><small>Your photo will live here</small></div>
+          <img className="guest-portrait" src={guest.photo} alt={`${guest.name}, invited to be an Asoebi lady`} />
           <p>{guest.note}</p>
         </div>
       </header>

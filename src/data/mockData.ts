@@ -2,13 +2,18 @@ export interface Guest {
   readonly code: string;
   readonly name: string;
   readonly note: string;
-  readonly initials: string;
+  readonly photo: string;
 }
 
+const sharedNote = 'From the late-night calls to the loudest laughs, life is simply lovelier with you in it. I would be so happy to have you beside me for this beautiful chapter.';
+
 export const guests: readonly Guest[] = [
-  { code: 'DEBBY01', name: 'Amara', initials: 'AO', note: 'From the late-night calls to the loudest laughs, life is simply lovelier with you in it.' },
-  { code: 'DEBBY02', name: 'Zainab', initials: 'ZA', note: 'You have celebrated every chapter with me. I would be so happy to have you beside me for this one.' },
-  { code: 'DEBBY03', name: 'Teni', initials: 'TA', note: 'Your joy is contagious, your friendship is precious, and this celebration would not feel complete without you.' },
+  { code: 'BESTLADY26', name: 'Best Lady', photo: '/brides maids/Best lady_Chef bridesmaids .jpeg', note: sharedNote },
+  { code: 'BUKOLA26', name: 'Bukola', photo: '/brides maids/Bukola.jpeg', note: sharedNote },
+  { code: 'CHRISTIANA26', name: 'Christiana', photo: '/brides maids/Christiana.jpeg', note: sharedNote },
+  { code: 'IFEDOLAPO26', name: 'Ifedolapo', photo: '/brides maids/Ifedolapo.jpeg', note: sharedNote },
+  { code: 'MARVELOUS26', name: 'Marvelous', photo: '/brides maids/Marvelous.jpeg', note: sharedNote },
+  { code: 'TEMI26', name: 'Temi', photo: '/brides maids/Temi.jpeg', note: sharedNote },
 ];
 
 export const traditionalGallery = [

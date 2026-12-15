@@ -14,7 +14,7 @@ export function CodeGate({ guests, onOpen }: CodeGateProps) {
     event.preventDefault();
     const guest = guests.find((item) => item.code === code.trim().toUpperCase());
     if (!guest) {
-      setError('That code does not look quite right. Try one of the sample codes below.');
+      setError('That code does not look quite right. Please check your invitation and try again.');
       return;
     }
     setError('');
@@ -29,12 +29,11 @@ export function CodeGate({ guests, onOpen }: CodeGateProps) {
         <form onSubmit={submit} noValidate>
           <label htmlFor="invite-code">Your invitation code</label>
           <div className="code-row">
-            <input id="invite-code" value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. DEBBY01" autoComplete="off" aria-describedby="code-help code-error" />
+            <input id="invite-code" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Enter your code" autoComplete="off" aria-describedby="code-error" />
             <button type="submit">Open invitation</button>
           </div>
           <p id="code-error" className="form-error" aria-live="polite">{error}</p>
         </form>
-        <p id="code-help" className="sample-codes">Preview codes: <button onClick={() => setCode('DEBBY01')}>DEBBY01</button> · <button onClick={() => setCode('DEBBY02')}>DEBBY02</button> · <button onClick={() => setCode('DEBBY03')}>DEBBY03</button></p>
       </div>
       <div className="gate-art" aria-hidden="true">
         <div className="monogram">D</div>

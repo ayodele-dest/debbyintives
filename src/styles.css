@@ -20,7 +20,7 @@ p { line-height: 1.75; }
 .gate-shell { min-height:100dvh; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(320px, .9fr); overflow:hidden; }
 .gate-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(2rem, 8vw, 8rem); }
 .gate-copy h1 { max-width:9ch; margin:.4rem 0 1.5rem; }
-.gate-copy > p:not(.sample-codes) { max-width:48ch; color:#53606a; }
+.gate-copy > p { max-width:48ch; color:#53606a; }
 .gate-copy form { margin-top:2rem; max-width:680px; }
 .gate-copy label, .rsvp-section > form > label { display:block; margin-bottom:.65rem; font-size:.78rem; font-weight:600; letter-spacing:.08em; }
 .code-row { display:grid; grid-template-columns:1fr auto; gap:.7rem; }
@@ -28,8 +28,6 @@ input, textarea { width:100%; min-height:52px; border:1px solid #c9c8c2; border-
 textarea { border-radius:18px; resize:vertical; }
 input:focus, textarea:focus { border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(175,205,226,.5); }
 .form-error { min-height:1.5em; margin:.5rem 0; color:#8d332c; font-size:.8rem; }
-.sample-codes { color:#6a747b; font-size:.75rem; }
-.sample-codes button { border:0; padding:0; background:none; color:var(--cobalt); text-decoration:underline; }
 .gate-art { position:relative; display:grid; place-items:center; background:var(--blue); min-height:100%; }
 .monogram { position:relative; z-index:1; width:min(44vw,420px); aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(255,255,255,.7); border-radius:50%; font:12rem/1 'Fraunces','Iowan Old Style',serif; color:white; }
 .botanical { position:absolute; inset:6% 0 0 4%; width:92%; height:88%; fill:none; stroke:rgba(37,77,113,.45); stroke-width:2; }
@@ -42,9 +40,7 @@ input:focus, textarea:focus { border-color:var(--cobalt); box-shadow:0 0 0 3px r
 .hero h1 em { color:var(--cobalt); font-weight:500; }
 .lead { max-width:58ch; margin-bottom:2rem; color:#4f5a63; }
 .portrait-card { max-width:480px; justify-self:end; }
-.portrait-placeholder { aspect-ratio:4/5; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:48% 48% 1rem 1rem; background:linear-gradient(155deg,#dbe9f2,#9bbfd7); color:white; box-shadow:0 24px 60px rgba(79,75,66,.14); }
-.portrait-placeholder span { font:7rem/1 'Fraunces','Iowan Old Style',serif; }
-.portrait-placeholder small { margin-top:1rem; letter-spacing:.12em; text-transform:uppercase; }
+.guest-portrait { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 30%; border-radius:48% 48% 1rem 1rem; box-shadow:0 24px 60px rgba(79,75,66,.14); }
 .portrait-card > p { max-width:34ch; margin:1.4rem 0 0 2rem; font-family:'Fraunces','Iowan Old Style',serif; font-size:1.25rem; line-height:1.5; }
 .paper-section { background:var(--surface); padding:clamp(5rem,10vw,10rem) max(clamp(1.25rem,8vw,8rem), calc((100vw - 1200px)/2)); }
 .love-note h2 { max-width:9ch; }
@@ -104,7 +100,7 @@ footer { display:flex; justify-content:space-between; gap:1rem; padding:2rem cla
   .lead { max-width:34ch; }
   .portrait-card { justify-self:stretch; max-width:none; }
   .portrait-card > p { margin:1.25rem auto 0; text-align:center; }
-  .portrait-placeholder { max-width:420px; margin:auto; }
+  .guest-portrait { max-width:420px; margin:auto; }
   .paper-section { text-align:center; gap:1rem; }
   .love-note h2 { margin-left:auto; margin-right:auto; }
   .love-note > div:last-child { margin:auto; }
