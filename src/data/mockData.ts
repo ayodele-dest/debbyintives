@@ -11,8 +11,10 @@ export const guests: readonly Guest[] = [
   { code: 'BESTLADY26', name: 'Best Lady', photo: '/brides maids/Best lady_Chef bridesmaids .jpeg', note: sharedNote },
   { code: 'BUKOLA26', name: 'Bukola', photo: '/brides maids/Bukola.jpeg', note: sharedNote },
   { code: 'CHRISTIANA26', name: 'Christiana', photo: '/brides maids/Christiana.jpeg', note: sharedNote },
+  { code: 'FERANMI26', name: 'Feranmi', photo: '/brides maids/Feranmi.jpeg', note: sharedNote },
   { code: 'IFEDOLAPO26', name: 'Ifedolapo', photo: '/brides maids/Ifedolapo.jpeg', note: sharedNote },
   { code: 'MARVELOUS26', name: 'Marvelous', photo: '/brides maids/Marvelous.jpeg', note: sharedNote },
+  { code: 'SEYI26', name: 'Seyi', photo: '/brides maids/Seyi.jpeg', note: sharedNote },
   { code: 'TEMI26', name: 'Temi', photo: '/brides maids/Temi.jpeg', note: sharedNote },
 ];
 
